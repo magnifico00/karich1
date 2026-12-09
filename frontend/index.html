@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Производительность труда · Расчёт</title>
+<link rel="stylesheet" href="style.css"><script defer src="app.js"></script>
+</head><body>
+<header><div class="top"><strong>Производительность труда</strong><nav><a href="console.html">API-консоль</a><button type="button" class="link" id="logout" hidden>Выйти</button></nav></div></header>
+<main>
+<section id="loginBox" class="login">
+<h1>Вход в систему</h1>
+<p>Учебная запись для расчётов — <b>user1</b>, пароль <b>user1</b>.</p>
+<form id="loginForm"><label>Логин<input name="username" value="user1" autocomplete="username" required></label>
+<label>Пароль<input name="password" type="password" value="user1" autocomplete="current-password" required></label>
+<button>Войти</button></form></section>
+<div id="workspace" hidden>
+<div class="intro"><div><h1>Расчёт за период</h1><p>Выпуск, затраты рабочего времени и изменение выработки.</p></div><span id="account"></span></div>
+<div class="panels"><section class="panel"><h2>Исходные данные</h2>
+<form id="calcForm">
+<label for="q">Объём выпуска <small>единиц продукции</small></label><input id="q" type="number" step="any" min="1" max="1000000000000" required value="9600">
+<label for="n">Средняя численность <small>человек</small></label><input id="n" type="number" step="any" min="1" max="1000000" required value="24">
+<label for="h">Общее время персонала <small>чел.·ч</small></label><input id="h" type="number" step="any" min="1" max="1000000000" required value="1440">
+<label for="b">Выработка базового периода <small>ед./чел.</small></label><input id="b" type="number" step="any" min="0" max="1000000000000" required value="320">
+<button>Рассчитать</button></form></section>
+<section class="panel result"><h2>Результат</h2>
+<div id="empty">Введите показатели и выполните расчёт.</div>
+<dl id="metrics" hidden>
+<div><dt>Выработка на одного работника</dt><dd><span id="w"></span> <small>ед./чел.</small></dd></div>
+<div><dt>Трудоёмкость единицы продукции</dt><dd><span id="t"></span> <small>чел.·ч/ед.</small></dd></div>
+<div><dt>Прирост выработки к базе</dt><dd class="growth"><span id="g"></span></dd></div></dl>
+<p id="saved" class="note" role="status"></p></section></div>
+<section class="history"><div class="row"><h2>Последние расчёты</h2><button class="link" id="reload" type="button">Обновить</button></div>
+<div class="scroll"><table><thead><tr><th>Дата и время</th><th>Выпуск, ед.</th><th>Штат, чел.</th><th>Выработка, ед./чел.</th><th>Прирост</th></tr></thead><tbody id="historyRows"></tbody></table></div></section>
+<section id="testBox" class="history" hidden><div class="row"><h2>Проверка модуля</h2><button id="testBtn" type="button" class="link">Запустить 20 тестов</button></div><p id="testCount" aria-live="polite"></p><ul id="testRows"></ul></section>
+</div><p id="message" role="alert"></p>
+</main></body></html>

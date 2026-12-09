@@ -1,0 +1,25 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color:#172834;background:#f3f5f5;font-family:Inter,"Segoe UI",Arial,sans-serif;font-size:16px}
+body{margin:0} header{background:#173340;color:white}
+.top,main{max-width:1080px;margin:auto;padding:0 32px}
+.top{display:flex;align-items:center;justify-content:space-between;min-height:60px}
+.top strong{font-size:19px;font-weight:650}nav,.row{display:flex;align-items:center;gap:22px}
+a,.link{color:#11685f;text-decoration:underline;text-underline-offset:3px}
+nav a,nav .link{color:white}button{background:#12665b;color:white;border:0;border-radius:4px;padding:12px 22px;cursor:pointer;font:inherit;font-weight:650}
+button:hover{filter:brightness(.92)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #edab46;outline-offset:3px}button:disabled{opacity:.62;cursor:wait}
+.link{padding:0;background:transparent;font-size:14px;font-weight:550}
+h1,h2,p,dl,dd{margin:0}h1{font-size:32px;font-weight:650;letter-spacing:-.7px}h2{font-size:19px;font-weight:650}p{line-height:1.55}
+.intro{display:flex;justify-content:space-between;align-items:center;gap:16px;margin:28px 0 22px}.intro p,.note,.login p{color:#53636b;margin-top:5px}
+#account{font-size:14px;color:#425860}
+.panels{display:grid;grid-template-columns:1.08fr 1fr;gap:20px}.panel,.history,.login{background:#fff;border:1px solid #cfd8d9;border-radius:6px;padding:22px 24px}
+label{display:block;font-weight:550;font-size:15px;margin-top:13px;margin-bottom:5px}label small{color:#53636b;font-size:13px;font-weight:400;margin-left:5px}
+input{display:block;width:100%;border:1px solid #9faeb1;background:#fcfdfd;border-radius:4px;padding:8px 11px;font:inherit;color:#132733;font-variant-numeric:tabular-nums}
+form button{margin-top:18px}.result{border-top:3px solid #1a776b}dl>div{padding:15px 0 13px;border-bottom:1px solid #dfe5e5}
+dt{color:#4b6067;font-size:14px}dd{font-size:32px;line-height:1.25;font-weight:600;letter-spacing:-.7px;margin-top:4px;font-variant-numeric:tabular-nums}
+dd small{font-size:14px;font-weight:450;letter-spacing:0;color:#52666e}dd.growth{color:#145d54}#g.long{font-size:20px}
+.note{font-size:13px;margin-top:12px}#empty{margin-top:22px;color:#5a6e75}.history{margin:18px 0}
+.row{justify-content:space-between}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px;margin-top:15px}th,td{text-align:right;padding:10px 8px;border-top:1px solid #dfe5e5;white-space:nowrap}th:first-child,td:first-child{text-align:left}th{font-weight:550;color:#475c65;background:#f3f6f5}
+.login{max-width:450px;margin:54px auto}.login h1{font-size:27px}.login p{margin:12px 0}.login input{margin-top:5px}
+#message{color:#a53627;margin:12px 0 28px}#testCount{font-weight:650;color:#145d54;margin-top:9px}#testRows{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;font-size:14px}#testRows li{padding:4px 0;border-bottom:1px solid #e1e9e6}
+@media(max-width:720px){.top,main{padding:0 16px}.top strong{font-size:16px}nav{gap:10px}.panels{grid-template-columns:1fr}.intro{align-items:flex-start;flex-direction:column}.panel,.history{padding:17px}.intro h1{font-size:27px}#testRows{grid-template-columns:1fr}}
