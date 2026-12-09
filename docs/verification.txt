@@ -1,0 +1,145 @@
+Повторная проверка исходников (09.12.2026), Linux x86-64, GCC 14.2.0
+CMake Release: rest_server, variant_tests, http_tests.
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/labor63-build
+[ 16%] Building CXX object CMakeFiles/rest_server.dir/main.cpp.o
+[ 33%] Linking CXX executable rest_server
+[ 33%] Built target rest_server
+[ 66%] Built target variant_tests
+[ 83%] Building CXX object CMakeFiles/http_tests.dir/tests/check_http.cpp.o
+[100%] Linking CXX executable http_tests
+[100%] Built target http_tests
+Internal ctest changing into directory: /tmp/labor63-build
+Test project /tmp/labor63-build
+    Start 1: labor_variant
+1/2 Test #1: labor_variant ....................   Passed    0.00 sec
+    Start 2: labor_http
+2/2 Test #2: labor_http .......................   Passed    0.08 sec
+
+100% tests passed, 0 tests failed out of 2
+
+Total Test time (real) =   0.09 sec
+
+T01  OK    Рост на 25 %
+T02  OK    Снижение на 6,25 %
+T03  OK    Выработка равна базе
+T04  OK    Нулевая база
+T05  OK    Минимум выпуска, штата и часов
+T06  OK    Все верхние границы
+T07  OK    Минимальная трудоёмкость
+T08  OK    Дробная средняя численность
+T09  OK    Выпуск меньше 1
+T10  OK    Выпуск больше предела
+T11  OK    Численность меньше 1
+T12  OK    Численность больше предела
+T13  OK    Часы меньше 1
+T14  OK    Часы больше предела
+T15  OK    Отрицательная база
+T16  OK    База больше предела
+T17  OK    Пропущена база
+T18  OK    Число передано строкой
+T19  OK    Базовое поле повторено
+T20  OK    Лишняя запятая
+Итого: 20 / 20
+
+[GET] /health -> 200
+OK   HTTP 200  Health
+[POST] /api/v1.1/auth/login -> 200
+OK   HTTP 200  Login user1
+[POST] /api/v1.1/auth/login -> 200
+OK   HTTP 200  Login admin1
+[POST] /api/v1.1/auth/login -> 200
+OK   HTTP 200  Login owner1
+[GET] /api/v1.1/auth/profile -> 200
+OK   HTTP 200  Profile
+[POST] /api/v1.1/auth/refresh -> 200
+OK   HTTP 200  Refresh
+[POST] /api/v1.1/works/calc-individual -> 401
+OK   HTTP 401  Guest calculation
+[GET] /api/v1.1/works/history-individual -> 401
+OK   HTTP 401  Guest history
+[POST] /api/v1.1/works/calc-individual -> 200
+OK   HTTP 200  Control
+[POST] /api/v1.1/works/calc-individual -> 200
+OK   HTTP 200  Decrease
+[POST] /api/v1.1/works/calc-individual -> 200
+OK   HTTP 200  Equal
+[POST] /api/v1.1/works/calc-individual -> 200
+OK   HTTP 200  Zero base
+[POST] /api/v1.1/works/calc-individual -> 200
+OK   HTTP 200  Example 1
+[POST] /api/v1.1/works/calc-individual -> 200
+OK   HTTP 200  Example 2
+[POST] /api/v1.1/works/calc-individual -> 200
+OK   HTTP 200  Tiny base
+[POST] /api/v1.1/works/calc-individual -> 400
+OK   HTTP 400  Zero staff
+[POST] /api/v1.1/works/calc-individual -> 400
+OK   HTTP 400  Missing base
+[POST] /api/v1.1/works/calc -> 200
+OK   HTTP 200  Example statistics
+[GET] /api/v1.1/works/history -> 200
+OK   HTTP 200  Original history
+[GET] /api/v1.1/works/history-individual -> 200
+OK   HTTP 200  Seven variant records
+[GET] /api/v1.1/works/history-individual -> 200
+OK   HTTP 200  History limit
+[GET] /api/v1.1/works/history-individual -> 400
+OK   HTTP 400  Bad limit
+[GET] /api/v1.1/works/history-individual -> 200
+OK   HTTP 200  Isolated history
+[GET] /api/v1.1/counters -> 200
+OK   HTTP 200  Counters
+[GET] /api/v1.1/history -> 200
+OK   HTTP 200  Public history
+[GET] /api/v1.1/auth/users -> 401
+OK   HTTP 401  Guest users
+[GET] /api/v1.1/auth/users -> 403
+OK   HTTP 403  User denied users
+[GET] /api/v1.1/auth/users -> 200
+OK   HTTP 200  Admin users
+[GET] /api/v1.1/admin/stats -> 200
+OK   HTTP 200  Admin logs
+[GET] /api/v1.1/admin/run-tests -> 200
+OK   HTTP 200  System tests
+[GET] /api/v1.1/admin/run-tests-individual -> 403
+OK   HTTP 403  User denied tests
+[GET] /api/v1.1/admin/run-tests-individual -> 200
+OK   HTTP 200  Admin variant tests
+[GET] /api/v1.1/admin/run-tests-individual -> 200
+OK   HTTP 200  Owner variant tests
+[POST] /api/v1.1/auth/register -> 201
+OK   HTTP 201  Registration
+[DB] step failed: INSERT INTO users (username,password) VALUES (?,?);
+[POST] /api/v1.1/auth/register -> 409
+OK   HTTP 409  Duplicate
+[PUT] /api/v1.1/auth/users/password -> 200
+OK   HTTP 200  Admin change password
+[DELETE] /api/v1.1/auth/users -> 200
+OK   HTTP 200  Owner delete
+[POST] /api/v1.1/auth/logout -> 200
+OK   HTTP 200  Logout
+[GET] /api/v1.1/auth/profile -> 401
+OK   HTTP 401  Revoked session
+[DB] step failed: INSERT INTO works (user_id,datetime,input_json,result_json,module) VALUES (?,?,?,?,'labor63')
+[POST] /api/v1.1/works/calc-individual -> 500
+OK   HTTP 500  SQLite write failure
+[GET] /api/v1.1/works/history-individual -> 200
+OK   HTTP 200  No record after failure
+[GET] /health -> 200
+OK   HTTP 200  Restart health
+[GET] /api/v1.1/auth/profile -> 401
+OK   HTTP 401  Old session after restart
+[POST] /api/v1.1/auth/login -> 200
+OK   HTTP 200  Login user1
+[GET] /api/v1.1/works/history-individual -> 200
+OK   HTTP 200  Persisted seven records
+HTTP total: 45 / 45
+
+Отдельный процесс rest_server --port 18083, curl /health:
+{"status":"ok"}
+GET /: получен HTML.
+POST /api/v1.1/works/calc-individual (с токеном):
+{"выработка":"Выработка на worker: 400.00","трудоемкость":"Трудоемкость: 0.15","рост_производительности":"Рост производительности: 25.00%"}
+Windows и браузер с визуальной проверкой в этой повторной проверке не тестировались.
